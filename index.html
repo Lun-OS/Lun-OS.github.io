@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting to Lun-OS GitHub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#24292e',
+            secondary: '#3498db',
+            accent: '#1abc9c',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .bg-gradient {
+        background: linear-gradient(135deg, #2c3e50 0%, #24292e 100%);
+      }
+      .btn-hover {
+        @apply transform transition-all duration-300 hover:scale-105 hover:shadow-lg;
+      }
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .fade-in {
+        animation: fadeIn 0.8s ease-in forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gradient min-h-screen flex flex-col items-center justify-center text-white overflow-hidden">
+  <!-- Animated Background Elements -->
+  <div class="fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-secondary/20 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-accent/20 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container mx-auto px-4 text-center fade-in">
+    <!-- GitHub Logo -->
+    <div class="mb-8 pulse-animation">
+      <i class="fa fa-github text-8xl text-white/90"></i>
+    </div>
+    
+    <!-- Heading -->
+    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-4 text-shadow">
+      Redirecting to Lun-OS
+    </h1>
+    
+    <!-- Subheading -->
+    <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/80 mb-10 max-w-md mx-auto">
+      You will be redirected to the GitHub repository shortly...
+    </p>
+    
+    <!-- Redirect Button (Hidden initially) -->
+    <div id="redirectButton" class="hidden">
+      <a href="https://github.com/Lun-OS" 
+         class="inline-flex items-center gap-2 bg-white text-primary font-semibold py-3 px-8 rounded-full shadow-lg btn-hover">
+        <i class="fa fa-external-link"></i>
+        <span>Go to GitHub Repository</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="absolute bottom-6 text-white/60 text-sm">
+    <p>© 2023 Redirect Service</p>
+  </footer>
+
+  <script>
+    // Auto redirect immediately (0 seconds)
+    window.location.href = "https://github.com/Lun-OS";
+    
+    // If redirect fails after 3 seconds, show the button
+    setTimeout(() => {
+      document.getElementById('redirectButton').classList.remove('hidden');
+      document.getElementById('redirectButton').classList.add('fade-in');
+    }, 3000);
+  </script>
+</body>
+</html>
